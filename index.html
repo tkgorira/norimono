@@ -295,7 +295,7 @@ function miseru(n){
   $("#bun").innerHTML=$("#b_dare svg").outerHTML+a.bun.join("<br>");
   narasu("na_"+a.id);nama("se_"+a.id).catch(()=>{});
   const deru=()=>{iraT=setTimeout(()=>{if(D[ko]===a)e.classList.remove("ira")},Math.max(0,650-(performance.now()-now)))};
-  (s.decode?s.decode():Promise.resolve()).then(deru,()=>{if(D[ko]===a&&s.complete&&s.naturalWidth)deru()});
+  (s.decode?s.decode():Promise.resolve()).then(deru,()=>{if(D[ko]!==a)return;if(s.complete&&s.naturalWidth)return deru();/* とれなかったら 1回やり直す */setTimeout(()=>{if(D[ko]!==a)return;s.onload=()=>{s.onload=null;if(D[ko]===a)deru()};s.src=`p/${a.id}.jpg?${Date.now()}`},2000)});
   for(const k of[ko+1,ko-1])new Image().src=`p/${D[(k+D.length)%D.length].id}.jpg`;
 }
 let nakiM=0;
