@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>のりもの なあに？</title>
+<meta name="description" content="さわると写真と本物の音が出てくる、赤ちゃん向けののりもの図鑑">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#a9a6ec">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="のりもの">
+<meta property="og:title" content="のりもの なあに？">
+<meta property="og:description" content="さわると写真と本物の音が出てくる、赤ちゃん向けののりもの図鑑">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<style>
+@font-face{font-family:Maru;src:url(maru-b.woff2);font-weight:900;font-display:swap}
+@font-face{font-family:Maru;src:url(maru-m.woff2);font-weight:500;font-display:swap}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+:root{--sumi:#3a2c26;--sora:#a9a6ec;--shiro:#fffdf8}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:var(--sora);color:var(--sumi);font:500 18px/1.6 Maru,"Hiragino Maru Gothic ProN",sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:none}
+button:focus-visible{outline:4px solid var(--sumi);outline-offset:3px}
+img{display:block;pointer-events:none;-webkit-user-drag:none}
+[hidden]{display:none!important}
+.men{position:fixed;inset:0;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:10px}
+
+/* さいしょの がめん */
+#narabi{flex:1;min-height:0;display:grid;gap:10px;grid-template:repeat(5,minmax(0,1fr))/repeat(4,minmax(0,1fr))}
+.fuda{border-radius:26px;display:grid;place-items:center;overflow:hidden;position:relative;container-type:size}
+.fuda img{width:min(98cqw,98cqh);height:min(98cqw,98cqh);transition:transform .18s}
+.fuda:active img{transform:scale(1.14) rotate(-5deg)}
+#narabi.nori{grid-template:repeat(4,minmax(0,1fr))/repeat(3,minmax(0,1fr))}
+#shita{display:grid;gap:8px;grid-template:repeat(2,clamp(46px,6.8vh,72px))/repeat(6,minmax(0,1fr));flex:none}
+#shita>*{grid-column:span 2}#b_pon{grid-column:span 4}
+.asobi{flex:1;border-radius:22px;background:var(--shiro);font-weight:900;font-size:clamp(13px,3.6vw,21px);line-height:1.2;display:flex;align-items:center;justify-content:center;gap:7px}
+.asobi img,.asobi svg{width:30px;height:30px;flex:none}
+.oya{border-radius:22px;background:#ffffff8c;font-size:11px;line-height:1.3;position:relative;overflow:hidden}
+.oya::before{content:"";position:absolute;inset:auto 0 0 0;height:0;background:#ffffffd9}
+.oya.osu::before{height:100%;transition:height 1.2s linear}
+.oya span{position:relative}
+
+/* しゃしんの がめん */
+#kuwashi{transition:background .25s}
+#e{flex:1;min-height:0;position:relative;width:100%}
+.waku{position:absolute;inset:0;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center}
+.waku img{max-width:100%;max-height:100%;width:auto;height:auto}
+#sha{border-radius:30px;border:8px solid var(--shiro);transition:opacity .35s,transform .35s}
+#ira{width:min(74vw,48vh)!important;height:auto;transition:opacity .3s,transform .35s}
+#e.ira #sha{opacity:0;transform:scale(.86)}
+#e:not(.ira) #ira{opacity:0;transform:scale(1.25)}
+#e.naku #sha{animation:yure .5s 2}
+@keyframes yure{25%{transform:rotate(-2.2deg) scale(1.03)}75%{transform:rotate(2.2deg) scale(1.03)}}
+#naki{position:absolute;left:50%;bottom:7%;translate:-50% 0;background:var(--shiro);border-radius:99px;padding:.1em .7em;font-weight:900;font-size:clamp(28px,8.5vw,58px);white-space:nowrap;scale:0;transition:scale .22s cubic-bezier(.3,1.6,.6,1);pointer-events:none}
+#e.naku #naki{scale:1}
+#moji{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;width:100%}
+#na{font-weight:900;font-size:min(clamp(46px,15vw,96px),calc(86vw/var(--n,1)));line-height:1.15;letter-spacing:.04em;white-space:nowrap}
+#bun{font-size:clamp(18px,5.1vw,28px);line-height:1.5;background:#ffffff80;border-radius:22px;padding:8px 18px;text-align:center}
+#bun svg{width:1.1em;height:1.1em;vertical-align:-.18em;margin-right:.25em}
+#oyabun{font-size:13px;line-height:1.5;opacity:.85;padding:2px 6px;text-wrap:balance}
+#ugoki{flex:none;display:flex;justify-content:space-between;gap:12px}
+.maru{width:76px;height:76px;border-radius:50%;background:var(--shiro);display:grid;place-items:center}
+.maru:active{transform:scale(.92)}
+.maru svg{width:42px;height:42px}
+
+/* いないいないばあ ・ だれのこえ */
+#baa{background:#ffb6a3}
+#baba{flex:1;min-height:0;position:relative;display:grid;place-items:center;width:100%}
+#baba .dobu{width:min(78vw,56vh);height:auto}
+#baba.deta .dobu{animation:pyon .55s}
+@keyframes pyon{0%{transform:scale(.8)}45%{transform:scale(1.18)}100%{transform:none}}
+.te{position:absolute;width:min(66vw,48vh);top:50%;left:50%;transition:transform .32s cubic-bezier(.4,1.3,.6,1)}
+#te1{transform:translate(-80%,-58%) rotate(6deg)}
+#te2{transform:translate(-20%,-58%) scaleX(-1) rotate(6deg)}
+#baba.deta #te1{transform:translate(-175%,-20%) rotate(-35deg)}
+#baba.deta #te2{transform:translate(75%,-20%) scaleX(-1) rotate(-35deg)}
+.koto{flex:none;text-align:center;font-weight:900;font-size:clamp(32px,10vw,68px);line-height:1.2;min-height:1.2em}
+#dare{background:#b9a7ea}
+#erabi{flex:1;min-height:0;display:grid;gap:14px;grid-auto-flow:row;grid-auto-rows:minmax(0,1fr)}
+#erabi .fuda{border-radius:34px}
+#erabi .fuda.chigau img{animation:iya .5s}
+#erabi .fuda.atari{animation:pyon .6s}
+#erabi .fuda.yasumi{opacity:.35;transition:opacity .3s}
+@keyframes iya{25%,75%{transform:translateX(-5%)}50%{transform:translateX(5%)}}
+.tama{position:fixed;width:26px;height:26px;border-radius:50%;pointer-events:none;z-index:5}
+@media (orientation:landscape){
+ #narabi{grid-template:repeat(4,minmax(0,1fr))/repeat(5,minmax(0,1fr))}
+ #narabi.nori{grid-template:repeat(3,minmax(0,1fr))/repeat(4,minmax(0,1fr))}
+ #erabi{grid-auto-flow:column;grid-auto-rows:auto;grid-auto-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+ #kuwashi{display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1.25fr) minmax(0,1fr)}
+ #kuwashi #e{grid-row:1/3}
+ #moji{align-self:center}
+ #na{font-size:min(clamp(34px,8vw,92px),calc(38vw/var(--n,1)))}#bun{font-size:clamp(15px,2.3vw,26px)}
+ #naki{font-size:clamp(26px,5vw,56px)}
+ #shita{grid-template:clamp(50px,9vh,78px)/repeat(4,minmax(0,1fr)) 84px}#shita>*,#b_pon{grid-column:auto}.asobi{font-size:clamp(13px,1.75vw,21px)}
+}
+@media (orientation:landscape) and (max-height:430px){#narabi{grid-template:repeat(3,minmax(0,1fr))/repeat(7,minmax(0,1fr))}#narabi.nori{grid-template:repeat(2,minmax(0,1fr))/repeat(6,minmax(0,1fr))}.maru{width:60px;height:60px}.maru svg{width:32px;height:32px}#oyabun{font-size:11px}.koto{font-size:30px}}
+
+@media (max-width:359px){#bun{font-size:15.5px;padding:6px 10px}#oyabun{font-size:12px}.asobi{font-size:12px;gap:4px}.asobi img,.asobi svg{width:24px;height:24px}.oya{font-size:10px}}
+.asobi span{white-space:nowrap}
+
+/* パズル */
+#pazuru{background:#9fd8b4}
+#ban{flex:1;min-height:0;position:relative;width:100%}
+#ban>*{position:absolute;left:0;top:0;will-change:transform}
+.ana{filter:brightness(0);opacity:.24}
+.usui{opacity:.28;border-radius:18px;background-size:100% 100%}
+.koma{z-index:2;transition:transform .28s cubic-bezier(.3,1.3,.6,1);background-repeat:no-repeat}
+.koma img{width:100%;height:100%}
+.koma.sha{border-radius:12px;box-shadow:0 0 0 4px var(--shiro)}
+.koma.motsu{z-index:4;transition:none;filter:drop-shadow(0 10px 10px #0004)}
+.koma.hai{z-index:1}
+#ban.dekita .koma.sha{border-radius:0;box-shadow:none}
+.ana.yobu,.koma.yobu{animation:yobu .5s 2}
+@keyframes yobu{50%{opacity:.6}}
+
+/* ぽん */
+#pon{background:#1f2a5a}
+#ponba{position:absolute;inset:0;overflow:hidden}
+#ponba>*{position:absolute;pointer-events:none}
+#ponoya{position:absolute;right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));width:92px;height:48px;color:#1f2a5a;border-radius:16px}
+
+
+/* おうちのひと */
+#heya{background:var(--shiro);z-index:10;display:block;overflow-y:auto;touch-action:pan-y;font-size:16px;-webkit-overflow-scrolling:touch}
+#heya *{touch-action:pan-y}
+#heya>div{max-width:560px;margin:0 auto;padding:6px 8px 40px}
+#heya h1{font-weight:900;font-size:24px}
+#heya h2{font-weight:900;font-size:18px;margin:26px 0 6px}
+#heya p{margin:4px 0 8px;font-size:15px}
+.tojiru{position:sticky;top:0;float:right;background:var(--sumi);color:#fff;border-radius:99px;padding:8px 20px;font-weight:900;z-index:2}
+.era{display:flex;gap:6px}
+.era button{flex:1;padding:10px 2px;border-radius:14px;background:#efe7db}
+.era button[aria-pressed=true]{background:var(--sumi);color:#fff}
+.roku{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #e8dfd2}
+.roku img{width:38px;height:38px}.roku b{flex:1;font-weight:900}
+.roku button{min-height:44px;padding:0 13px;border-radius:12px;background:#efe7db;font-size:14px}
+.roku button.rec{background:#c62f2f;color:#fff}
+#heya ul{padding-left:1.2em;font-size:15px}
+#heya details{font-size:13px;margin-top:22px}#heya summary{font-size:16px;font-weight:900;padding:8px 0;cursor:pointer}
+#heya a{color:#1c5f8a;overflow-wrap:anywhere}
+#heya details li{margin:5px 0}
+#owari{background:#2c2f55;color:#fdf3d6;z-index:9;align-items:center;justify-content:center;text-align:center}
+#owari img{width:min(50vw,34vh);height:auto}
+#owari .oya{color:#2c2f55;width:150px;height:56px;margin-top:20px;font-size:14px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}.oya.osu::before{transition-duration:1.2s!important}}
+</style>
+</head>
+<body>
+<main class="men" id="saisho">
+ <div id="narabi"></div>
+ <div id="shita">
+  <button class="asobi" id="b_baa"><img src="i/te.webp" alt=""><span>ばあ！</span></button>
+  <button class="asobi" id="b_dare"><svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L13 19V5L7.5 9.5z" fill="currentColor"/><path d="M16.5 9a4.5 4.5 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg><span>なんの おと</span></button>
+  <button class="asobi" id="b_pazuru"><svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor" aria-hidden="true"><path d="M4 7h4.3a2.6 2.6 0 1 1 5.1 0H18v4.6a2.6 2.6 0 1 1 0 5.1V21H4v-4.3a2.6 2.6 0 1 0 0-5.1z"/></svg><span>パズル</span></button>
+  <button class="asobi" id="b_pon"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M12 1.500l2.600 6.300 6.900-1.700-3.900 5.900 3.900 5.900-6.900-1.700L12 22.500l-2.600-6.300-6.900 1.700 3.900-5.900-3.900-5.900 6.900 1.700z"/></svg><span>ぽん！</span></button>
+  <button class="oya" data-oya aria-label="おうちの人の設定（長押し）"><span>おうちの人<br>ながおし</span></button>
+ </div>
+</main>
+
+<section class="men" id="kuwashi" hidden>
+ <button id="e" aria-label="おとを きく"><span class="waku"><img id="sha" alt=""></span><span class="waku"><img id="ira" alt=""></span><span id="naki"></span></button>
+ <div id="moji"><div id="na"></div><button id="bun"></button><div id="oyabun"></div></div>
+ <div id="ugoki">
+  <button class="maru" id="mae" aria-label="まえへ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="maru modoru" aria-label="さいしょに もどる"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 2.5 11.2c-.7.6-.3 1.8.7 1.8H5v6.5c0 .8.7 1.5 1.5 1.5H10v-6h4v6h3.5c.8 0 1.5-.7 1.5-1.5V13h1.8c1 0 1.4-1.2.7-1.8z"/></svg></button>
+  <button class="maru" id="tsugi" aria-label="つぎへ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+ </div>
+</section>
+
+<section class="men" id="baa" hidden>
+ <div class="koto" id="baakoto"></div>
+ <button id="baba" aria-label="ばあ"><img class="dobu" id="baae" alt=""><img class="te" id="te1" src="i/te.webp" alt=""><img class="te" id="te2" src="i/te.webp" alt=""></button>
+ <div style="display:grid;place-items:center;flex:none"><button class="maru modoru" aria-label="さいしょに もどる"></button></div>
+</section>
+
+<section class="men" id="dare" hidden>
+ <div class="koto" id="darekoto"></div>
+ <div id="erabi"></div>
+ <div style="display:flex;justify-content:center;gap:24px;flex:none"><button class="maru modoru" aria-label="さいしょに もどる"></button><button class="maru" id="mouikkai" aria-label="もういちど きく"></button></div>
+</section>
+
+<section class="men" id="pazuru" hidden>
+ <div class="koto" id="pazukoto"></div>
+ <div id="ban"></div>
+ <div style="display:flex;justify-content:center;gap:24px;flex:none"><button class="maru modoru" aria-label="さいしょに もどる"></button><button class="maru" id="kirikae"></button></div>
+</section>
+
+<section class="men" id="pon" hidden>
+ <div id="ponba"></div>
+ <button class="oya" id="ponoya"><span>ながおしで<br>もどる</span></button>
+</section>
+
+<section class="men" id="owari" hidden>
+ <img src="i/fukurou.webp" alt=""><div class="koto">おしまい</div><div>また あそぼうね</div>
+ <button class="oya" data-tsuzuki><span>おうちの人<br>ながおしで つづける</span></button>
+</section>
+
+<section class="men" id="heya" hidden><div>
+ <button class="tojiru" id="tojiru">とじる</button>
+ <h1>おうちの人へ</h1>
+ <p>いっしょに見ながら「ピーポーピーポーだね」と声をかけてあげると、いちばん楽しめます。</p>
+ <h2>おしまいタイマー</h2>
+ <p>時間がくると、ふくろうがおやすみの合図をします。</p>
+ <div class="era" id="s_jikan"></div>
+ <h2>音の大きさ</h2>
+ <div class="era" id="s_oto"></div>
+ <p id="rokumsg" role="status"></p>
+ <h2>ママ・パパの声で名前を呼ぶ</h2>
+ <p>録音すると、その乗り物の名前が録音した声になります。録音はこの端末の中だけに保存され、どこにも送られません。</p>
+ <div id="roku"></div>
+ <h2>うまく使うコツ</h2>
+ <ul>
+  <li>音が出ないときは、スマホのマナーモード（消音）を切ってください。</li>
+  <li>iPhoneは共有ボタンから、Androidはメニューから「ホーム画面に追加」すると、全画面になり、電波がなくても遊べます。</li>
+  <li>ほかの画面へ行かないようにするには、iPhoneは「アクセスガイド」、Androidは「アプリの固定」が便利です。</li>
+ </ul>
+ <p><button id="zen" style="background:#efe7db;border-radius:14px;padding:10px 18px;margin-top:8px">全画面にする</button></p>
+ <h2>いっしょにどうぞ</h2>
+ <p><a href="https://tkgorira.github.io/doubutsu/" target="_blank" rel="noopener">どうぶつ だあれ？</a>：さわると写真と本物の音が出てくる、もうひとつの図鑑です。</p>
+ <p><a href="https://tkgorira.github.io/abunai/" target="_blank" rel="noopener">まって！ あぶないもの ずかん</a>：さわると危ない物・食べてはいけない物と、おうちの点検表です。</p>
+ <details><summary>写真・音・イラストの出どころ</summary>
+  <p>写真は切り抜きと縮小、音は切り出しと音量の調整（救急車は高さと速さも）をしています。元の条件が CC BY-SA のものは、加工後も同じ条件で使えます。</p>
+  <ul id="de"></ul>
+ </details>
+</div></section>
+
+<script>
+"use strict";
+const D=[{"id": "kyukyu", "na": "きゅうきゅうしゃ", "iro": "#ffd0d0", "naki": "ピーポー ピーポー", "bun": ["けがや びょうきの ひとを", "びょういんへ はこぶよ。"], "oya": "呼ぶときは119番。サイレンは、高い音と低い音のくり返しです。", "w": 1100, "h": 838, "pho": {"t": "Japanese TOYOTA HIMEDIC 3rd ambulance", "by": "PRiMENON", "lic": "CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:Japanese_TOYOTA_HIMEDIC_3rd_ambulance.jpg", "lu": "http://creativecommons.org/licenses/by-sa/3.0/"}, "snd": {"t": "AmbulanceSound1", "by": "Demircimehmed", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:AmbulanceSound1.wav", "lu": "https://creativecommons.org/licenses/by-sa/4.0"}}, {"id": "shobo", "na": "しょうぼうしゃ", "iro": "#ffb9a8", "naki": "ウーーー", "bun": ["あかい くるまだよ。", "おみずで ひを けすよ。"], "oya": "写真は東京消防庁のはしご車。高い建物にはしごを伸ばします。", "w": 1100, "h": 743, "pho": {"t": "2008-09-10-shinjuku-24CH1815", "by": "Sehsuan", "lic": "CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:2008-09-10-shinjuku-24CH1815.JPG", "lu": "https://creativecommons.org/licenses/by-sa/3.0"}, "snd": {"t": "police2", "by": "guitarguy1985 (freesound.org)", "lic": "CC0", "url": "http://www.freesound.org/people/guitarguy1985/sounds/70938/", "lu": ""}}, {"id": "patoka", "na": "ぱとかー", "iro": "#c5d3e8", "naki": "ウーウー", "bun": ["おまわりさんの くるまだよ。", "まちを まもって いるよ。"], "oya": "写真は奈良県警の車。日本のパトカーは白と黒に塗り分けられています。", "w": 1100, "h": 755, "pho": {"t": "The frontview of Toyota CROWN 2.0 TURBO S 2WD (3BA-ARS220) used as a patrol car of Nara Prefectural Police", "by": "Tokumeigakarinoaoshima", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:The_frontview_of_Toyota_CROWN_2.0_TURBO_S_2WD_(3BA-ARS220)_used_as_a_patrol_car_of_Nara_Prefectural_Police.jpg", "lu": "https://creativecommons.org/licenses/by-sa/4.0"}, "snd": {"t": "police", "by": "guitarguy1985 (freesound.org)", "lic": "CC0", "url": "http://www.freesound.org/people/guitarguy1985/sounds/70936/", "lu": ""}}, {"id": "bus", "na": "ばす", "iro": "#ffe08a", "naki": "プップー", "bun": ["たくさんの ひとを のせるよ。", "ばすていで とまるよ。"], "oya": "写真は都営バス。乗り口に段差のないノンステップバスです。", "w": 1100, "h": 556, "pho": {"t": "Toei Bus B759 Isuzu Erga QDG-LV290N1 (54127675212)", "by": "km30192002", "lic": "CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:Toei_Bus_B759_Isuzu_Erga_QDG-LV290N1_(54127675212).jpg", "lu": "https://creativecommons.org/licenses/by/2.0"}, "snd": {"t": "WWS CityBusMANSG220horn", "by": "Work With Sounds / Technical Museum of Slovenia", "lic": "CC BY 4.0", "url": "https://commons.wikimedia.org/wiki/File:WWS_CityBusMANSG220horn.ogg", "lu": "https://creativecommons.org/licenses/by/4.0"}}, {"id": "densha", "na": "でんしゃ", "iro": "#b9e3c6", "naki": "ガタンゴトン", "bun": ["せんろの うえを はしるよ。", "でんきの ちからで うごくよ。"], "oya": "写真は秩父鉄道。ガタンゴトンは、レールのつなぎ目を通る音です。", "w": 1100, "h": 716, "pho": {"t": "Chichibu Railway 7500 Nagatoro Station 2017-11-05 (40061480251)", "by": "Cheng-en Cheng from Taichung City, Taiwan", "lic": "CC BY-SA 2.0", "url": "https://commons.wikimedia.org/wiki/File:Chichibu_Railway_7500_Nagatoro_Station_2017-11-05_(40061480251).jpg", "lu": "https://creativecommons.org/licenses/by-sa/2.0"}, "snd": {"t": "chichibu", "by": "Heigh-hoo (freesound.org)", "lic": "CC0", "url": "http://www.freesound.org/people/Heigh-hoo/sounds/88409/", "lu": ""}}, {"id": "sl", "na": "きかんしゃ", "iro": "#d6cfc4", "naki": "ポーーッ", "bun": ["けむりを もくもく だすよ。", "おゆの ゆげで うごくよ。"], "oya": "写真と汽笛はC57形180号機。石炭でお湯をわかし、蒸気の力で走ります。", "w": 1100, "h": 778, "pho": {"t": "C57 180 SL Banetsu Monogatari 20120602", "by": "Etupirka", "lic": "CC BY 2.1 jp", "url": "https://commons.wikimedia.org/wiki/File:C57_180_SL_Banetsu_Monogatari_20120602.jpg", "lu": "https://creativecommons.org/licenses/by/2.1/jp/deed.en"}, "snd": {"t": "C57180.kiteki.1", "by": "SL Story's", "lic": "CC BY-SA 4.0", "url": "https://commons.wikimedia.org/wiki/File:C57180.kiteki.1.ogg", "lu": "https://creativecommons.org/licenses/by-sa/4.0"}}, {"id": "hikouki", "na": "ひこうき", "iro": "#bfe0ff", "naki": "ゴォーー", "bun": ["つばさで そらを とぶよ。", "とおい くにへも いけるよ。"], "oya": "写真はボーイング787。大きな翼に空気を受けて浮かびます。", "w": 1049, "h": 499, "pho": {"t": "All Nippon Airways B787-8 (JA801A) landing at Taipei Songshan Airport (3)", "by": "湯小沅", "lic": "CC0", "url": "https://commons.wikimedia.org/wiki/File:All_Nippon_Airways_B787-8_(JA801A)_landing_at_Taipei_Songshan_Airport_(3).jpg", "lu": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"}, "snd": {"t": "Jet Plane 5", "by": "cliftonmcarlson (freesound.org)", "lic": "CC BY", "url": "http://www.freesound.org/people/cliftonmcarlson/sounds/251963/", "lu": ""}}, {"id": "heri", "na": "へりこぷたー", "iro": "#ffe3b3", "naki": "バタバタバタ", "bun": ["うえの はねが くるくる。", "そらで とまる ことも できるよ。"], "oya": "写真はドクターヘリ。お医者さんと看護師さんを乗せて向かいます。", "w": 1100, "h": 605, "pho": {"t": "Airbus Helicopters EC135P3 JA840H Doctor-Heli in Nagasaki", "by": "Houjyou-Minori", "lic": "CC0", "url": "https://commons.wikimedia.org/wiki/File:Airbus_Helicopters_EC135P3_JA840H_Doctor-Heli_in_Nagasaki.jpg", "lu": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"}, "snd": {"t": "helicopter1", "by": "dwareing (freesound.org)", "lic": "CC0", "url": "http://www.freesound.org/people/dwareing/sounds/181071/", "lu": ""}}, {"id": "fune", "na": "ふね", "iro": "#a5d8ea", "naki": "ボーーッ", "bun": ["うみを すすむ のりものだよ。", "おおきくても ぷかぷか うくよ。"], "oya": "写真は客船の飛鳥II。汽笛は、まわりの船への合図にも使います。", "w": 1100, "h": 557, "pho": {"t": "Asuka II - 01", "by": "Kabacchi", "lic": "CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:Asuka_II_-_01.jpg", "lu": "https://creativecommons.org/licenses/by/2.0"}, "snd": {"t": "Cruise ship Albatros ship horn", "by": "Tvabutzku1234", "lic": "CC0", "url": "https://commons.wikimedia.org/wiki/File:Cruise_ship_Albatros_ship_horn.ogg", "lu": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"}}, {"id": "baiku", "na": "ばいく", "iro": "#e2c9ef", "naki": "ブルンブルン", "bun": ["たいやが ふたつ あるよ。", "かぜを きって はしるよ。"], "oya": "エンジンの力で走ります。乗る人はヘルメットをかぶります。", "w": 717, "h": 615, "pho": {"t": "CB400SF HyperVTEC SPEC3 at Katano, Osaka 2006-04-08", "by": "Maechan0360", "lic": "CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:CB400SF_HyperVTEC_SPEC3_at_Katano,_Osaka_2006-04-08.JPG", "lu": "http://creativecommons.org/licenses/by-sa/3.0/"}, "snd": {"t": "Kawasaki ER-5", "by": "OllemanW", "lic": "CC BY-SA 3.0", "url": "https://commons.wikimedia.org/wiki/File:Kawasaki_ER-5.oga", "lu": "https://creativecommons.org/licenses/by-sa/3.0"}}, {"id": "torakuta", "na": "とらくたー", "iro": "#d3e6a0", "naki": "ドドドド", "bun": ["はたけの つちを たがやすよ。", "うしろの たいやが おおきいね。"], "oya": "うしろの機械をつけかえて、耕したり種をまいたりします。", "w": 1100, "h": 684, "pho": {"t": "Kubota L245 DT", "by": "Joost J. Bakker from IJmuiden", "lic": "CC BY 2.0", "url": "https://commons.wikimedia.org/wiki/File:Kubota_L245_DT.jpg", "lu": "https://creativecommons.org/licenses/by/2.0"}, "snd": {"t": "WWS TractorUrsusC328engine", "by": "Work With Sounds / Museum of Municipal Engineering", "lic": "CC BY 4.0", "url": "https://commons.wikimedia.org/wiki/File:WWS_TractorUrsusC328engine.ogg", "lu": "https://creativecommons.org/licenses/by/4.0"}}, {"id": "jitensha", "na": "じてんしゃ", "iro": "#ffd6b0", "naki": "チリンチリン", "bun": ["あしで こいで すすむよ。", "ちりんちりんって あいさつ。"], "oya": "お子さんを乗せるときは、幼児用座席とヘルメットを忘れずに。", "w": 1024, "h": 768, "pho": {"t": "Popal Daily Dutch bicycle 02", "by": "Andrej Shadura", "lic": "CC BY 4.0", "url": "https://commons.wikimedia.org/wiki/File:Popal_Daily_Dutch_bicycle_02.jpg", "lu": "https://creativecommons.org/licenses/by/4.0"}, "snd": {"t": "Bicycle-bell", "by": "Xampi8", "lic": "CC BY 3.0", "url": "https://commons.wikimedia.org/wiki/File:Bicycle-bell.wav", "lu": "https://creativecommons.org/licenses/by/3.0"}}];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const IE=$("#ugoki .modoru").innerHTML;$$(".modoru").forEach(b=>b.innerHTML=IE);$("#mouikkai").innerHTML=$("#b_dare svg").outerHTML;
+const hozon=(k,v)=>{try{if(v===undefined)return localStorage.getItem("dz_"+k);localStorage.setItem("dz_"+k,v)}catch(e){return null}};
+let jikan=+(hozon("jikan")??10),oto=+(hozon("oto")??1);
+
+/* ---- おと ---- */
+let ac,gain,ima=null,ban=0;const moto={},buf={},jibun={};
+const nama=k=>moto[k]??=fetch("a/"+k+".mp3").then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(e=>{delete moto[k];throw e});
+function okosu(){
+  if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A();gain=ac.createGain();gain.connect(ac.destination);oogoe()}
+  if(ac.state!=="running")ac.resume().catch(()=>{});
+}
+function oogoe(){if(gain)gain.gain.value=[.35,.8,1.15][oto]}
+async function yomu(k){okosu();if(!ac)return null;return buf[k]??=await ac.decodeAudioData((await nama(k)).slice(0))}
+function tomeru(){ban++;if(ima){try{ima.onended=null;ima.stop()}catch(e){}ima.owatta?.(false);ima=null}}
+/* じゅんばんに ならす。とちゅうで ほかの音が はじまったら false */
+async function narasu(...ks){
+  tomeru();const b=ban;
+  for(const k of ks){
+    if(typeof k==="number"){await new Promise(r=>setTimeout(r,k));if(b!==ban)return false;continue}
+    let x;try{x=k.startsWith("na_")&&jibun[k.slice(3)]||await yomu(k)}catch(e){continue}
+    if(b!==ban)return false;if(!x)continue;
+    const ok=await new Promise(r=>{const s=ac.createBufferSource();s.buffer=x;s.connect(gain);s.owatta=r;s.onended=()=>r(true);ima=s;s.start();setTimeout(()=>r(true),x.duration*1000+600)});
+    if(!ok||b!==ban)return false;
+  }
+  return b===ban;
+}
+
+/* ---- さわる ---- */
+function sawaru(el,f){
+  el.addEventListener("pointerdown",e=>{e.preventDefault();okosu();f(e)});
+  el.addEventListener("click",e=>{if(e.detail===0){okosu();f(e)}});
+}
+function nagaoshi(el,f){
+  let t;const yame=()=>{clearTimeout(t);el.classList.remove("osu")};
+  const hajime=()=>{okosu();yame();el.classList.add("osu");t=setTimeout(()=>{yame();f()},1200)};
+  el.addEventListener("pointerdown",hajime);["pointerup","pointerleave","pointercancel","blur"].forEach(n=>el.addEventListener(n,yame));
+  el.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&!e.repeat)hajime()});el.addEventListener("keyup",yame);
+}
+["pointerup","touchend","click"].forEach(n=>addEventListener(n,okosu,{passive:true}));
+addEventListener("contextmenu",e=>e.preventDefault());
+["gesturestart","dblclick","dragstart"].forEach(n=>document.addEventListener(n,e=>e.preventDefault()));
+document.addEventListener("touchmove",e=>{if(!e.target.closest("#heya"))e.preventDefault()},{passive:false});
+
+/* ---- がめん ---- */
+let men="saisho";
+function hiraku(m){tomeru();men=m;["saisho","kuwashi","baa","dare","pazuru","pon"].forEach(i=>$("#"+i).hidden=i!==m)}
+$$(".modoru").forEach(b=>sawaru(b,()=>hiraku("saisho")));
+/* もどるボタンで まちがって とじないように */
+history.replaceState(0,"");history.pushState(1,"");
+addEventListener("popstate",()=>{history.pushState(1,"");if(!$("#heya").hidden)tojiru();else if($("#owari").hidden)hiraku("saisho")});
+
+{const w=$("#narabi");w.className="nori";D.forEach((a,n)=>{const b=document.createElement("button");b.className="fuda";b.style.background=a.iro;b.setAttribute("aria-label",a.na);b.innerHTML=`<img src="i/${a.id}.webp" alt="">`;sawaru(b,()=>miseru(n));w.append(b)})}
+
+/* ---- しゃしん ---- */
+let ko=0,mae=0,nakiT,iraT;
+function miseru(n){
+  const now=performance.now();if(men==="kuwashi"&&now-mae<450)return;mae=now;
+  ko=(n+D.length)%D.length;const a=D[ko];hiraku("kuwashi");
+  const e=$("#e");clearTimeout(iraT);clearTimeout(nakiT);e.className="ira";
+  $("#kuwashi").style.background=a.iro;$("#ira").src=`i/${a.id}.webp`;const s=$("#sha");s.src=`p/${a.id}.jpg`;s.alt=a.na+"の写真";
+  $("#na").textContent=a.na;$("#na").style.setProperty("--n",a.na.length);$("#naki").textContent=a.naki;$("#oyabun").textContent=a.oya;
+  $("#bun").innerHTML=$("#b_dare svg").outerHTML+a.bun.join("<br>");
+  narasu("na_"+a.id);nama("se_"+a.id).catch(()=>{});
+  const deru=()=>{iraT=setTimeout(()=>{if(D[ko]===a)e.classList.remove("ira")},Math.max(0,650-(performance.now()-now)))};
+  (s.decode?s.decode():Promise.resolve()).then(deru,()=>{if(D[ko]===a&&s.complete&&s.naturalWidth)deru()});
+  for(const k of[ko+1,ko-1])new Image().src=`p/${D[(k+D.length)%D.length].id}.jpg`;
+}
+let nakiM=0;
+sawaru($("#e"),()=>{
+  const e=$("#e"),a=D[ko],now=performance.now();if(now-nakiM<500)return;nakiM=now;
+  e.classList.remove("naku");void e.offsetWidth;e.classList.add("naku");
+  clearTimeout(nakiT);narasu("koe_"+a.id).then(ok=>{if(ok)nakiT=setTimeout(()=>e.classList.remove("naku"),500)});
+});
+sawaru($("#bun"),()=>{$("#e").classList.remove("naku");narasu("se_"+D[ko].id)});
+sawaru($("#mae"),()=>miseru(ko-1));sawaru($("#tsugi"),()=>miseru(ko+1));
+
+/* ---- えらぶ（おなじのが つづかない） ---- */
+let fukuro=[];
+function hiku(){if(!fukuro.length)fukuro=D.map((_,i)=>i).sort(()=>Math.random()-.5);return D[fukuro.pop()]}
+
+/* ---- いないいないばあ ---- */
+let baaA,baaT;
+function inai(){
+  clearTimeout(baaT);const b=$("#baba");b.classList.remove("deta");$("#baakoto").textContent="いない いなーい…";
+  baaT=setTimeout(()=>{if(men!=="baa")return;baaA=hiku();$("#baae").src=`i/${baaA.id}.webp`;$("#baae").style.visibility="visible";narasu("inai")},380);
+  baaA=null;
+}
+sawaru($("#b_baa"),()=>{hiraku("baa");$("#baae").style.visibility="hidden";inai()});
+sawaru($("#baba"),()=>{
+  const b=$("#baba");if(!baaA||b.classList.contains("deta"))return;const a=baaA;
+  b.classList.add("deta");$("#baakoto").textContent="ばあ！";tobasu();
+  narasu("baa",150,"na_"+a.id,100,"koe_"+a.id,900).then(ok=>{if(ok&&men==="baa")inai()});
+  setTimeout(()=>{if(men==="baa"&&baaA===a&&b.classList.contains("deta"))$("#baakoto").textContent=a.na},900);
+});
+
+/* ---- だれのこえ？ ---- */
+let kotae,owatta=false;
+function mondai(){
+  owatta=false;kotae=hiku();let c;do c=D[Math.random()*D.length|0];while(c===kotae);
+  const r=Math.random()<.5?[kotae,c]:[c,kotae];$("#darekoto").textContent="なんの おと？";$("#erabi").innerHTML="";
+  r.forEach(a=>{const b=document.createElement("button");b.className="fuda";b.style.background=a.iro;b.setAttribute("aria-label",a.na);b.innerHTML=`<img src="i/${a.id}.webp" alt="">`;sawaru(b,()=>kotaeru(a,b));$("#erabi").append(b)});
+  narasu("nani",200,"koe_"+kotae.id);
+}
+function kotaeru(a,b){
+  if(owatta)return;
+  if(a!==kotae){if(b.classList.contains("chigau"))return;b.classList.add("chigau");$("#darekoto").textContent=a.na;
+    narasu("na_"+a.id,100,"koe_"+a.id,400).then(ok=>{b.classList.remove("chigau");if(ok&&men==="dare"&&!owatta){$("#darekoto").textContent="なんの おと？";narasu("koe_"+kotae.id)}});return}
+  owatta=true;b.classList.add("atari");[...$("#erabi").children].forEach(x=>x!==b&&x.classList.add("yasumi"));$("#darekoto").textContent=a.na+"！";tobasu();
+  narasu("seikai",150,"na_"+a.id,100,"koe_"+a.id,900).then(ok=>{if(ok&&men==="dare")mondai()});
+}
+sawaru($("#b_dare"),()=>{hiraku("dare");mondai()});
+sawaru($("#mouikkai"),()=>{if(!owatta)narasu("koe_"+kotae.id)});
+
+function tobasu(){
+  if(!document.body.animate||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  for(let i=0;i<16;i++){const t=document.createElement("i");t.className="tama";t.style.cssText=`left:50%;top:50%;background:${D[i%D.length].iro}`;document.body.append(t);
+    const k=i/16*6.283,r=Math.min(innerWidth,innerHeight)*(.35+Math.random()*.25);
+    t.animate([{transform:"scale(.3)"},{transform:`translate(${Math.cos(k)*r}px,${Math.sin(k)*r}px) scale(1.3)`,opacity:1,offset:.6},{transform:`translate(${Math.cos(k)*r*1.15}px,${Math.sin(k)*r+60}px) scale(.6)`,opacity:0}],{duration:1000,easing:"cubic-bezier(.2,.7,.4,1)"}).onfinish=()=>t.remove()}
+}
+
+/* ---- パズル ---- */
+const KAZU={kata:[1,1,2,2,3,3,4],sha:[2,2,4,4,6]};
+const KATA='<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="7.5" cy="7.5" r="5"/><path d="M14 13h8v8h-8zM7 14l5 8H2z"/></svg>',SHA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="M4 18l6-7 4 4.5 2.5-2.5 4 5"/><circle cx="16" cy="9" r="1" fill="currentColor"/></svg>';
+let shu="kata",dan={kata:0,sha:0},koma=[],ana=[],pzA,pzD,pzT,oku=null;
+let fukuroP=[];const hikuP=()=>{if(!fukuroP.length)fukuroP=[...D].sort(()=>Math.random()-.5);return fukuroP.pop()};
+function masu(x,y,w,h,n,ra){ /* n個を いちばん大きく ならべる */
+  let b=null;for(let c=1;c<=n;c++){const l=Math.ceil(n/c),k=Math.min(w/c/ra,h/l);if(!b||k>b.k)b={k,c,l}}
+  return{s:b.k,p:i=>{const g=i/b.c|0,m=g===b.l-1?n-g*b.c:b.c;return[x+w/2+(i%b.c-(m-1)/2)*w/b.c,y+(g+.5)*h/b.l]}}
+}
+function pazuru(){
+  clearTimeout(pzT);const t=KAZU[shu],n=t[Math.min(dan[shu],t.length-1)];pzD=false;oku=null;
+  $("#pazukoto").textContent="どこかな？";$("#kirikae").innerHTML=shu==="kata"?SHA:KATA;$("#kirikae").setAttribute("aria-label",shu==="kata"?"しゃしんの パズルに かえる":"かたはめに かえる");
+  const b=$("#ban");b.className="";b.innerHTML="";koma=[];ana=[];
+  const tsukuru=(a,c)=>{const e=document.createElement("button");e.className="koma"+c;e.setAttribute("aria-label",a.na);const k={e,a,n:0,hai:false};hipparu(k);koma.push(k);b.append(e);return k};
+  if(shu==="kata"){
+    const l=[];while(l.length<n){const a=hikuP();if(!l.includes(a))l.push(a)}
+    l.forEach(a=>{const h=document.createElement("img");h.className="ana";h.src=`i/${a.id}.webp`;h.alt="";ana.push(h);b.append(h)});
+    l.forEach(a=>{tsukuru(a,"").e.innerHTML=`<img src="i/${a.id}.webp" alt="">`});
+  }else{
+    pzA=hikuP();const h=document.createElement("div");h.className="usui";h.style.backgroundImage=`url(p/${pzA.id}.jpg)`;ana.push(h);b.append(h);
+    for(let i=0;i<n;i++)tsukuru(pzA," sha").e.style.backgroundImage=`url(p/${pzA.id}.jpg)`;
+  }
+  const j=koma.map((_,i)=>i);do j.sort(()=>Math.random()-.5);while(n>1&&j.every((v,i)=>v===i));koma.forEach((k,i)=>k.j=j[i]);
+  haichi();narasu("doko");
+}
+function haichi(){
+  const b=$("#ban"),W=b.clientWidth,H=b.clientHeight,n=koma.length,yoko=W>H;if(!W||!n)return;
+  const A=yoko?[0,0,W*.56,H]:[0,0,W,H*.56],T=yoko?[W*.6,0,W*.4,H]:[0,H*.6,W,H*.4];
+  if(shu==="kata"){
+    const m=masu(...A,n,1),t=masu(...T,n,1),z=Math.min(m.s*.94,340),s=Math.min(1,t.s*.92/z);
+    koma.forEach((k,i)=>{[k.x,k.y]=m.p(i);[k.tx,k.ty]=t.p(k.j);k.w=k.h=z;k.s=s;const h=ana[i];h.style.width=h.style.height=z+"px";h.style.transform=`translate(${k.x-z/2}px,${k.y-z/2}px)`});
+  }else{
+    const ra=pzA.w/pzA.h,w=Math.min(A[2]-8,(A[3]-8)*ra),h=w/ra,c=n===2?(ra>=1?2:1):n===6&&ra>=1?3:2,l=n/c,pw=w/c,ph=h/l,x=A[2]/2-w/2,y=A[3]/2-h/2,t=masu(...T,n,pw/ph),s=Math.min(1,t.s*.88/ph);
+    Object.assign(ana[0].style,{width:w+"px",height:h+"px",transform:`translate(${x}px,${y}px)`});
+    koma.forEach((k,i)=>{k.w=pw;k.h=ph;k.s=s;k.x=x+(i%c+.5)*pw;k.y=y+((i/c|0)+.5)*ph;[k.tx,k.ty]=t.p(k.j);k.e.style.backgroundSize=`${w}px ${h}px`;k.e.style.backgroundPosition=`${-(i%c)*pw}px ${-(i/c|0)*ph}px`});
+  }
+  koma.forEach(k=>{k.e.style.width=k.w+"px";k.e.style.height=k.h+"px";if(oku!==k)oite(k)});
+}
+const ugokasu=(k,x,y,s)=>k.e.style.transform=`translate(${x-k.w/2}px,${y-k.h/2}px) scale(${s})`;
+const oite=k=>k.hai?ugokasu(k,k.x,k.y,1):ugokasu(k,k.tx,k.ty,k.s);
+function hipparu(k){
+  const e=k.e;let id=null,sx,sy,dx,dy,cx,cy,ugo;
+  e.addEventListener("pointerdown",v=>{v.preventDefault();okosu();if(k.hai||pzD||id!==null)return;
+    id=v.pointerId;oku=k;try{e.setPointerCapture(id)}catch(x){}const r=$("#ban").getBoundingClientRect();sx=v.clientX;sy=v.clientY;cx=k.tx;cy=k.ty;dx=cx-(sx-r.left);dy=cy-(sy-r.top);ugo=false;e.classList.add("motsu");ugokasu(k,cx,cy,Math.min(1,k.s*1.15))});
+  e.addEventListener("pointermove",v=>{if(v.pointerId!==id)return;if(!ugo&&Math.hypot(v.clientX-sx,v.clientY-sy)<10)return;ugo=true;
+    const r=$("#ban").getBoundingClientRect();cx=Math.max(0,Math.min(r.width,v.clientX-r.left+dx));cy=Math.max(0,Math.min(r.height,v.clientY-r.top+dy));ugokasu(k,cx,cy,1)});
+  const hanasu=v=>{if(v.pointerId!==id)return;id=null;oku=null;e.classList.remove("motsu");
+    if(ugo){if(Math.hypot(cx-k.x,cy-k.y)<Math.max(56,Math.min(k.w,k.h)*.6))hameru(k);else oite(k)}else{oite(k);if(v.type==="pointerup")tataku(k)}};
+  e.addEventListener("pointerup",hanasu);e.addEventListener("pointercancel",hanasu);e.addEventListener("lostpointercapture",hanasu);
+  e.addEventListener("click",v=>{if(v.detail===0&&!k.hai&&!pzD){okosu();tataku(k)}});
+}
+/* さわるだけでも あそべる: 3回で じぶんで はまる */
+function tataku(k){
+  if(++k.n>=3){hameru(k);return}
+  narasu("na_"+k.a.id);const h=ana[koma.indexOf(k)]||ana[0];h.classList.remove("yobu");void h.offsetWidth;h.classList.add("yobu");
+}
+function hameru(k){
+  if(k.hai)return;k.hai=true;k.e.classList.add("hai");oite(k);navigator.vibrate?.(30);
+  if(koma.some(x=>!x.hai)){narasu(shu==="kata"?"na_"+k.a.id:"koe_"+k.a.id);return}
+  pzD=true;dan[shu]++;const b=$("#ban"),a=k.a;$("#pazukoto").textContent=shu==="kata"&&koma.length>1?"できた！":a.na+"！";
+  setTimeout(()=>{if(pzD&&men==="pazuru")b.classList.add("dekita")},300);tobasu();
+  narasu(...(shu==="kata"?["na_"+a.id]:[]),"seikai",100,...(shu==="sha"?["na_"+a.id,100]:[]),"koe_"+a.id,900).then(ok=>{if(ok&&men==="pazuru"&&pzD)pazuru()});
+}
+/* 音が とちゅうで止まっても つぎへ すすめる */
+sawaru($("#ban"),e=>{if(pzD&&e.target.closest("#ban")&&!ima)pazuru()});
+const pazuHiraku=()=>{hiraku("pazuru");pazuru()};
+sawaru($("#b_pazuru"),pazuHiraku);
+sawaru($("#kirikae"),()=>{tomeru();shu=shu==="kata"?"sha":"kata";pazuru()});
+addEventListener("resize",()=>{if(men==="pazuru")haichi()});
+if(location.hash==="#pazuru")pazuHiraku();
+
+/* ---- さわって ぽん！ ---- */
+const IRO=["#ffd54a","#ff8fa8","#7fe0c3","#8fd0ff","#ffb066","#d5a8ff","#fff3d0"],OTO=[261.6,293.7,329.6,392,440,523.3,587.3,659.3,784];
+const KATACHI=['<circle cx="12" cy="12" r="10"/>','<path d="M12 1.500l3.200 6.900 7.500.9-5.500 5.200 1.400 7.400L12 18.300l-6.600 3.600 1.400-7.400L1.300 9.300l7.500-.9z"/>','<path d="M12 21.500C4 15.500 1.500 12 1.500 8.300 1.500 5 4 2.800 6.900 2.800c2.100 0 4 1.200 5.100 3 1.100-1.800 3-3 5.100-3 2.900 0 5.400 2.200 5.400 5.500 0 3.700-2.500 7.200-10.500 13.200z"/>','<g><circle cx="12" cy="5.500" r="4.500"/><circle cx="18.200" cy="10" r="4.500"/><circle cx="15.800" cy="17.300" r="4.500"/><circle cx="8.200" cy="17.300" r="4.500"/><circle cx="5.800" cy="10" r="4.500"/></g><circle cx="12" cy="12" r="3.600" fill="#1f2a5a"/>'];
+let ponN=0,ponS=0;const yubi=new Map();
+function poron(x){
+  if(!ac||ac.state!=="running")return;const t=ac.currentTime,f=OTO[Math.min(OTO.length-1,Math.max(0,x/innerWidth*OTO.length|0))];
+  [[1,.3,.7],[4,.06,.16]].forEach(([m,v,l])=>{const o=ac.createOscillator(),g=ac.createGain();o.type="sine";o.frequency.value=f*m;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+l);o.connect(g).connect(gain);o.start(t);o.stop(t+l+.05)});
+}
+function hajikeru(x,y,narase=true){
+  const b=$("#ponba");ponS=performance.now();while(b.childElementCount>36)b.firstChild.remove();
+  const c=IRO[ponN%IRO.length],d=ponN%5===4,z=Math.min(innerWidth,innerHeight)*(d?.42:.3);ponN++;
+  const e=document.createElement(d?"img":"div");if(d){e.src=`i/${hiku().id}.webp`;e.alt=""}else e.innerHTML=`<svg viewBox="0 0 24 24" width="100%" height="100%" fill="${c}">${KATACHI[ponN%4]}</svg>`;
+  e.style.cssText=`width:${z}px;height:${z}px;left:${x-z/2}px;top:${y-z/2}px`;b.append(e);
+  const q=Math.random()*40-20;e.animate([{transform:"scale(.2)",opacity:1},{transform:`scale(1.15) rotate(${q}deg)`,offset:.18},{transform:`scale(1) rotate(${q}deg)`,opacity:1,offset:.6},{transform:`translateY(-${z*.4}px) scale(.8) rotate(${q}deg)`,opacity:0}],{duration:1700,easing:"ease-out",fill:"forwards"}).onfinish=()=>e.remove();
+  for(let i=0;i<5;i++){const t=document.createElement("i"),k=i/5*6.283+q,l=z*.9;t.style.cssText=`width:14px;height:14px;border-radius:50%;background:${c};left:${x-7}px;top:${y-7}px`;b.append(t);t.animate([{transform:"none",opacity:1},{transform:`translate(${Math.cos(k)*l}px,${Math.sin(k)*l}px)`,opacity:0}],{duration:800,easing:"ease-out",fill:"forwards"}).onfinish=()=>t.remove()}
+  if(narase)poron(x);
+}
+{const p=$("#pon");
+  p.addEventListener("pointerdown",e=>{if(e.target.closest("#ponoya"))return;e.preventDefault();okosu();yubi.set(e.pointerId,[e.clientX,e.clientY]);hajikeru(e.clientX,e.clientY)});
+  p.addEventListener("pointermove",e=>{const a=yubi.get(e.pointerId);if(a&&Math.hypot(e.clientX-a[0],e.clientY-a[1])>Math.min(innerWidth,innerHeight)*.2){yubi.set(e.pointerId,[e.clientX,e.clientY]);hajikeru(e.clientX,e.clientY)}});
+  ["pointerup","pointercancel"].forEach(n=>addEventListener(n,e=>yubi.delete(e.pointerId)));
+  nagaoshi($("#ponoya"),()=>hiraku("saisho"));
+  /* だれも さわらないときは、しずかに さそう */
+  setInterval(()=>{if(men==="pon"&&!document.hidden&&$("#owari").hidden&&performance.now()-ponS>3500)hajikeru(innerWidth*(.2+Math.random()*.6),innerHeight*(.2+Math.random()*.55),false)},1000);}
+const ponHiraku=()=>{hiraku("pon");$("#ponba").innerHTML="";yubi.clear();ponS=performance.now()-2500};
+sawaru($("#b_pon"),ponHiraku);
+if(location.hash==="#pon")ponHiraku();
+
+/* ---- おしまいタイマー（画面を見ている間だけ数える） ---- */
+let byou=0,ugoita=false;addEventListener("pointerdown",()=>ugoita=true,{once:true});
+setInterval(()=>{if(!ugoita||document.hidden||!jikan||!$("#heya").hidden||!$("#owari").hidden)return;
+  if(++byou>=jikan*60){byou=0;hiraku("saisho");$("#owari").hidden=false;narasu("owari")}},1000);
+nagaoshi($("[data-tsuzuki]"),()=>{$("#owari").hidden=true;byou=0});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)tomeru()});
+
+/* ---- おうちの人 ---- */
+function erabu(s,l,get,set){const w=$(s);w.innerHTML="";l.forEach(([v,t])=>{const b=document.createElement("button");b.textContent=t;b.setAttribute("aria-pressed",get()===v);b.onclick=()=>{set(v);[...w.children].forEach(x=>x.setAttribute("aria-pressed",x===b))};w.append(b)})}
+erabu("#s_jikan",[[5,"5分"],[10,"10分"],[15,"15分"],[0,"なし"]],()=>jikan,v=>{jikan=v;byou=0;hozon("jikan",v)});
+erabu("#s_oto",[[0,"小さめ"],[1,"ふつう"],[2,"大きめ"]],()=>oto,v=>{oto=v;hozon("oto",v);oogoe();narasu("na_inu")});
+nagaoshi($("[data-oya]"),()=>{tomeru();$("#heya").hidden=false;$("#heya").scrollTop=0});
+function tojiru(){tomaru();tomeru();$("#heya").hidden=true}
+$("#tojiru").onclick=tojiru;
+const zen=$("#zen");if(!document.documentElement.requestFullscreen)zen.hidden=true;else zen.onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{});
+document.addEventListener("fullscreenchange",()=>zen.textContent=document.fullscreenElement?"全画面をやめる":"全画面にする");
+
+/* ろくおん（この端末の中だけ） */
+const db=new Promise((r,j)=>{try{const q=indexedDB.open("doubutsu",1);q.onupgradeneeded=()=>q.result.createObjectStore("koe");q.onsuccess=()=>r(q.result);q.onerror=()=>j(q.error)}catch(e){j(e)}});db.catch(()=>{});
+const tana=async(m,f)=>{const d=await db;return new Promise((r,j)=>{const t=d.transaction("koe",m),q=f(t.objectStore("koe"));t.oncomplete=()=>r(q.result);t.onerror=t.onabort=()=>j(t.error)})};
+/* 前後の無音を切って、大きさをそろえる */
+function totonoe(b){
+  const s=b.getChannelData(0),R=b.sampleRate;let m=0;for(const v of s)m=Math.max(m,Math.abs(v));if(m<.01)return null;
+  const k=m*.08;let i=0,j=s.length-1;while(i<j&&Math.abs(s[i])<k)i++;while(j>i&&Math.abs(s[j])<k)j--;
+  i=Math.max(0,i-R*.06|0);j=Math.min(s.length,j+R*.15|0);const o=ac.createBuffer(1,j-i,R),d=o.getChannelData(0),g=Math.min(8,.7/m);for(let n=0;n<d.length;n++)d[n]=s[i+n]*g;return o}
+const toku=async ab=>totonoe(await ac.decodeAudioData(ab.slice(0)));
+let rokuR,rokuS,rokuT;const msg=t=>$("#rokumsg").textContent=t;
+function tomaru(){clearTimeout(rokuT);if(rokuR&&rokuR.state!=="inactive")rokuR.stop()}
+async function rokuon(a,b){
+  if(rokuR){tomaru();return}
+  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){msg("このブラウザでは録音できません。");return}
+  tomeru();okosu();msg("");rokuR={state:"inactive"};
+  try{rokuS=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){rokuR=null;msg("マイクが使えませんでした。ブラウザの設定でマイクを許可してください。");return}
+  const r=rokuR=new MediaRecorder(rokuS),c=[];r.ondataavailable=e=>c.push(e.data);
+  r.onstop=async()=>{rokuS.getTracks().forEach(t=>t.stop());rokuR=null;b.classList.remove("rec");b.textContent="録音";
+    try{const ab=await new Blob(c,{type:r.mimeType}).arrayBuffer(),x=await toku(ab);if(!x){msg("声が小さくて聞き取れませんでした。もう一度どうぞ。");return}
+      jibun[a.id]=x;rokuhyou();if(!$("#heya").hidden)narasu("na_"+a.id);
+      try{await tana("readwrite",s=>s.put(ab,a.id));msg(`「${a.na}」を録音しました。`)}catch(e){msg("録音できましたが、保存はできませんでした。閉じると消えます。")}
+    }catch(e){msg("うまく録音できませんでした。もう一度どうぞ。")}};
+  r.start();b.classList.add("rec");b.textContent="とめる";msg(`「${a.na}」と呼んでください（4秒まで）`);rokuT=setTimeout(tomaru,4000);
+}
+function gyou(w,a,kiku){const d=document.createElement("div");d.className="roku";d.innerHTML=`<img src="i/${a.id}.webp" alt=""><b>${a.na}</b>`;
+  const B=(t,f)=>{const b=document.createElement("button");b.textContent=t;b.onclick=()=>f(b);d.append(b)};
+  if(jibun[a.id])B("消す",async()=>{delete jibun[a.id];rokuhyou();try{await tana("readwrite",s=>s.delete(a.id));msg(`「${a.na}」の録音を消しました。`)}catch(e){msg("消せませんでした。")}});
+  B("きく",kiku);B("録音",b=>rokuon(a,b));w.append(d)}
+function rokuhyou(){const w=$("#roku");w.innerHTML="";D.forEach(a=>gyou(w,a,()=>narasu("na_"+a.id)))}
+rokuhyou();
+let yonda=false;addEventListener("pointerdown",async()=>{if(yonda)return;yonda=true;okosu();
+  for(const a of D)try{const ab=await tana("readonly",s=>s.get(a.id));if(ab&&!jibun[a.id]){jibun[a.id]=await toku(ab);rokuhyou()}}catch(e){break}
+  for(const k of["inai","baa","nani","seikai","doko"])yomu(k).catch(()=>{})},{capture:true});
+
+/* でどころ */
+const li=(h)=>{const l=document.createElement("li");l.innerHTML=h;$("#de").append(l)};
+const esc=s=>s.replace(/[&<>"]/g,c=>"&#"+c.charCodeAt()+";");
+const lk=x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.t)}</a>（${esc(x.by)}／${x.lu?`<a href="${esc(x.lu)}" target="_blank" rel="noopener">${esc(x.lic)}</a>`:esc(x.lic)}）`;
+D.forEach(a=>li(`<b>${a.na}</b> 写真: ${lk(a.pho)}<br>音: ${lk(a.snd)}`));
+li('イラスト: <a href="https://github.com/microsoft/fluentui-emoji" target="_blank" rel="noopener">Fluent Emoji</a>（© Microsoft Corporation／MIT License）');
+li('読み上げ: <a href="https://voicevox.hiroshiba.jp/" target="_blank" rel="noopener">VOICEVOX:春日部つむぎ</a>');
+li('書体: Zen Maru Gothic（SIL Open Font License 1.1）');
+li('説明: ウィキペディア日本語版の各乗り物の記事を参考に書きました');
+
+/* さきに よんでおく */
+addEventListener("load",()=>{D.forEach(a=>{nama("na_"+a.id).catch(()=>{});nama("koe_"+a.id).catch(()=>{})});
+  if("serviceWorker"in navigator&&location.protocol==="https:"||location.hostname==="localhost")navigator.serviceWorker?.register("sw.js").catch(()=>{})});
+</script>
+</body>
+</html>
